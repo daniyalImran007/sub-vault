@@ -47,7 +47,7 @@ const TabLayout = () => {
     >
       {tabs.map((tab) => (
         <Tabs.Screen
-          key={tab.name}
+          key={tab.title}
           name={tab.name}
           options={{
             title: tab.title,
