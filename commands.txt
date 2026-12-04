@@ -6,3 +6,9 @@ npx expo install react-native-reanimated react-native-worklets react-native-safe
 
 
 npx expo start
+// to modify tabs in mobile applicaitons
+npm i clsx
+
+
+ -- git commands 
+git checkout -b dev
