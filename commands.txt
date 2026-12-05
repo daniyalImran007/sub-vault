@@ -9,6 +9,8 @@ npx expo start
 // to modify tabs in mobile applicaitons
 npm i clsx
 
+//for dates
+npm install dayjs
 
  -- git commands 
 git checkout -b dev
