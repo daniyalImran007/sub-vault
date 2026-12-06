@@ -1,10 +1,28 @@
-import { SplashScreen, Stack } from "expo-router";
+import { ClerkProvider, useAuth } from "@clerk/expo";
+import { tokenCache } from "@clerk/expo/token-cache";
 import { useFonts } from "expo-font";
-import "@/global.css";
+import { SplashScreen, Stack } from "expo-router";
 import { useEffect } from "react";
-SplashScreen.preventAutoHideAsync(); // Prevent the splash screen from auto-hiding
-export default function RootLayout() {
-  const [fontsLoaded] = useFonts({
+import "@/global.css";
+
+SplashScreen.preventAutoHideAsync();
+
+const publishableKey = process.env.EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY;
+
+if (!publishableKey) {
+  throw new Error(
+    "Missing EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY. Add it to your .env file and restart Expo.",
+  );
+}
+
+/**
+ * Guards routes by auth state. When the session changes (sign in, sign up,
+ * sign out), Expo Router moves the user to the first screen they may see,
+ * so auth screens never navigate by hand.
+ */
+function RootNavigator() {
+  const { isLoaded, isSignedIn } = useAuth();
+  const [fontsLoaded, fontError] = useFonts({
     "sans-regular": require("../assets/fonts/PlusJakartaSans-Regular.ttf"),
     "sans-bold": require("../assets/fonts/PlusJakartaSans-Bold.ttf"),
     "sans-medium": require("../assets/fonts/PlusJakartaSans-Medium.ttf"),
@@ -13,14 +31,35 @@ export default function RootLayout() {
     "sans-light": require("../assets/fonts/PlusJakartaSans-Light.ttf"),
   });
 
-  useEffect(() => {
-    if (!fontsLoaded) {
-      SplashScreen.hideAsync(); // Hide the splash screen if fonts are not loaded
-    }
-  }, [fontsLoaded]);
+  const ready = (fontsLoaded || !!fontError) && isLoaded;
 
-  if (!fontsLoaded) {
-    return null; // or a loading indicator
-  }
-  return <Stack screenOptions={{ headerShown: false }} />;
+  useEffect(() => {
+    // Keep the splash up until we know which side of the guard the user is on.
+    if (ready) SplashScreen.hideAsync();
+  }, [ready]);
+
+  if (!ready) return null;
+
+  return (
+    <Stack screenOptions={{ headerShown: false }}>
+      <Stack.Protected guard={!!isSignedIn}>
+        <Stack.Screen name="(tabs)" />
+        <Stack.Screen name="subscriptions/[id]" />
+      </Stack.Protected>
+
+      <Stack.Protected guard={!isSignedIn}>
+        <Stack.Screen name="(auth)" />
+      </Stack.Protected>
+
+      <Stack.Screen name="onboarding" />
+    </Stack>
+  );
+}
+
+export default function RootLayout() {
+  return (
+    <ClerkProvider publishableKey={publishableKey!} tokenCache={tokenCache}>
+      <RootNavigator />
+    </ClerkProvider>
+  );
 }
