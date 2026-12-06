@@ -258,7 +258,7 @@
   }
 
   .auth-logo-mark {
-    @apply relative size-14 items-center justify-center rounded-2xl bg-accent;
+    @apply relative size-14 items-center justify-center rounded-bl-3xl rounded-tr-3xl bg-accent;
   }
 
   .auth-logo-mark-text {
@@ -355,6 +355,106 @@
 
   .auth-link {
     @apply text-sm font-sans-bold text-accent;
+  }
+
+  .auth-header-row {
+    @apply mb-2 h-11 flex-row items-center;
+  }
+
+  .auth-back {
+    @apply size-11 items-center justify-center rounded-full border border-border bg-card;
+  }
+
+  .auth-label-row {
+    @apply flex-row items-center justify-between;
+  }
+
+  .auth-input-wrap {
+    @apply h-14 flex-row items-center overflow-hidden rounded-2xl border border-black/15 bg-background;
+  }
+
+  .auth-input-wrap-focused {
+    @apply border-accent;
+  }
+
+  .auth-input-wrap-error {
+    @apply border-destructive;
+  }
+
+  .auth-input-field {
+    @apply h-full flex-1 px-4 py-0 text-base font-sans-medium text-primary;
+  }
+
+  .auth-input-toggle {
+    @apply h-full items-center justify-center px-4;
+  }
+
+  .auth-button-pressed {
+    @apply opacity-85;
+  }
+
+  .auth-button-row {
+    @apply flex-row items-center gap-2;
+  }
+
+  .auth-banner {
+    @apply flex-row items-start gap-2 rounded-2xl border border-destructive/20 bg-destructive/10 p-3;
+  }
+
+  .auth-banner-info {
+    @apply border-success/25 bg-success/10;
+  }
+
+  .auth-banner-text {
+    @apply flex-1 text-sm font-sans-medium text-destructive;
+  }
+
+  .auth-banner-text-info {
+    @apply text-success;
+  }
+
+  .auth-rules {
+    @apply gap-1.5 pt-1;
+  }
+
+  .auth-rule-row {
+    @apply flex-row items-center gap-2;
+  }
+
+  .auth-rule-text {
+    @apply text-xs font-sans-medium text-muted-foreground;
+  }
+
+  .auth-rule-text-met {
+    @apply text-success;
+  }
+
+  .auth-otp-row {
+    @apply relative flex-row justify-between gap-2;
+  }
+
+  .auth-otp-cell {
+    @apply h-14 flex-1 items-center justify-center rounded-2xl border border-black/15 bg-background;
+  }
+
+  .auth-otp-cell-active {
+    @apply border-2 border-accent;
+  }
+
+  .auth-otp-cell-error {
+    @apply border-destructive;
+  }
+
+  .auth-otp-digit {
+    @apply text-2xl font-sans-bold text-primary;
+  }
+
+  .auth-resend-row {
+    @apply mt-4 flex-row items-center justify-center gap-1;
+  }
+
+  .auth-email-strong {
+    @apply font-sans-bold text-primary;
   }
 
   .modal-overlay {

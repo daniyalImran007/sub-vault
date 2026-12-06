@@ -1,5 +1,6 @@
 import { tabs } from "@/constants/data";
-import { Tabs } from "expo-router";
+import { useAuth } from "@clerk/expo";
+import { Redirect, Tabs } from "expo-router";
 import { View } from "react-native";
 import { Image } from "react-native";
 import { clsx } from "clsx";
@@ -9,6 +10,13 @@ import { colors, components } from "@/constants/theme";
 const tabBar = components.tabBar;
 const TabLayout = () => {
   const insets = useSafeAreaInsets();
+  const { isLoaded, isSignedIn } = useAuth();
+
+  // Second line of defence behind the root Stack.Protected guard: never render
+  // the app for a signed-out user, even for a frame during sign-out.
+  if (!isLoaded) return null;
+  if (!isSignedIn) return <Redirect href="/(auth)/sign-in" />;
+
   const TabIcon = ({ focused, icon }: TabIconProps) => {
     return (
       <View className="tabs-icon">

@@ -1,9 +1,16 @@
 import { View, Text } from "react-native";
 import React from "react";
-import { Link, useLocalSearchParams } from "expo-router";
+import { useAuth } from "@clerk/expo";
+import { Link, Redirect, useLocalSearchParams } from "expo-router";
 
 const SubscriptionDetails = () => {
   const { id } = useLocalSearchParams<{ id: string }>();
+  const { isLoaded, isSignedIn } = useAuth();
+
+  // Reachable by deep link (subvault://subscriptions/…), so guard it directly.
+  if (!isLoaded) return null;
+  if (!isSignedIn) return <Redirect href="/(auth)/sign-in" />;
+
   return (
     <View>
       <Text>SubscriptionDetails</Text>
